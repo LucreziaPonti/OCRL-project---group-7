@@ -38,8 +38,11 @@ def run(prm):
                      "run main_task2.py again with the current parameters")
 
   # TODO 23: compute xx_mpc, uu_mpc (MPC from x0, tracking_MPC.track) and xx_lqr, uu_lqr (LQR of Task 3 from the same x0)
-  raise NotImplementedError("TODO 23: compute xx_mpc, uu_mpc (MPC from x0, tracking_MPC.track) and xx_lqr, uu_lqr (LQR of Task 3 from the same x0)")
+  ###raise NotImplementedError("TODO 23: compute xx_mpc, uu_mpc (MPC from x0, tracking_MPC.track) and xx_lqr, uu_lqr (LQR of Task 3 from the same x0)")
 
+  xx_mpc, uu_mpc = tracking_MPC.track(dyn, xx_ref, uu_ref, x0, prm)
+  xx_lqr, uu_lqr = tracking_LQR.track(dyn, xx_gen, uu_gen, x0, prm)
+  
   common.save_array(prm, 'x_mpc.npy', xx_mpc)
   common.save_array(prm, 'u_mpc.npy', uu_mpc)
 

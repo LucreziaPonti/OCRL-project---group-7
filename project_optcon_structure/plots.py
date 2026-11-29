@@ -232,7 +232,25 @@ def plot_tracking_error(runs, xx_des, dt, title, target='gen'):
       fig = plots.plot_tracking_error(runs, xx_ref, dyn.dt, 'MPC: tracking error', target='ref')
   """
   # TODO 21: compute fig: figure of the norm of the tracking error xx - xx_des of each run along time, semilog
-  raise NotImplementedError("TODO 21: compute fig: figure of the norm of the tracking error xx - xx_des of each run along time, semilog")
+  ### raise NotImplementedError("TODO 21: compute fig: figure of the norm of the tracking error xx - xx_des of each run along time, semilog")
+  
+  # Estrazione numero di campioni TT + costruzione dell'asse del tempo (come abbiamo fatto)
+  ns, TT = xx_des.shape
+  time_horizon = np.arange(TT) * dt
+
+  #creazione figure e assi + titolo
+  fig, ax = plt.subplots()
+  ax.set_title(title)
+
+  for label, xx, _ in runs:
+    tracking_error = np.linalg.norm(xx - xx_des, axis=0)
+    ax.plot(time_horizon, tracking_error, lw=2, label=label)
+
+  ax.set_xlabel('Time [s]')
+  ax.set_ylabel(f'||x - x_{target}||')
+  ax.set_yscale('log')
+  ax.grid(True, which='both', linestyle='--', alpha=0.6)
+  ax.legend(frameon=True)
 
   return fig
 
