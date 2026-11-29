@@ -28,7 +28,8 @@ def run(prm):
   for scale in [0.5, 1.0, 2.0]:
     x0 = xx_gen[:,0] + scale * prm.tracking_x0_perturbation
     # TODO 20: compute xx, uu: LQR tracking of (xx_gen, uu_gen) from x0 (tracking_LQR.track)
-    raise NotImplementedError("TODO 20: compute xx, uu: LQR tracking of (xx_gen, uu_gen) from x0 (tracking_LQR.track)")
+    #raise NotImplementedError("TODO 20: compute xx, uu: LQR tracking of (xx_gen, uu_gen) from x0 (tracking_LQR.track)")
+    xx, uu = tracking_LQR.track(dyn, xx_gen, uu_gen, x0, prm)
     runs.append((f'perturbation x {scale}', xx, uu))
 
   common.save_array(prm, 'x_lqr.npy', runs[1][1])

@@ -66,7 +66,9 @@ def track(dyn, xx_gen, uu_gen, x0, prm):
   # LQ problem without affine terms: only the gains are needed
 
   # TODO 18: compute KK (ni, ns, TT): gains of the LQR tracking controller (ltv_LQR on the linearization AA, BB)
-  raise NotImplementedError("TODO 18: compute KK (ni, ns, TT): gains of the LQR tracking controller (ltv_LQR on the linearization AA, BB)")
+  #raise NotImplementedError("TODO 18: compute KK (ni, ns, TT): gains of the LQR tracking controller (ltv_LQR on the linearization AA, BB)")
+  #P# Look at chapter 9 - OPTIMAL CONTROL BASED TRAJECTORY GENERATION AND TRACKING
+  KK = ltv_LQR(AA, BB, QQ, RR, SS, prm.QQT_reg, prm.qq_reg, prm.rr_reg, prm.qqT_reg, prm.cc_reg, x0)
 
   xx = np.zeros((ns, TT))
   uu = np.zeros((ni, TT))
@@ -75,7 +77,9 @@ def track(dyn, xx_gen, uu_gen, x0, prm):
 
   for tt in range(TT-1):
     # TODO 19: compute uu[:,tt]: feedback law of the LQR, from uu_gen, KK and the error xx - xx_gen at time tt
-    raise NotImplementedError("TODO 19: compute uu[:,tt]: feedback law of the LQR, from uu_gen, KK and the error xx - xx_gen at time tt")
+    #raise NotImplementedError("TODO 19: compute uu[:,tt]: feedback law of the LQR, from uu_gen, KK and the error xx - xx_gen at time tt")
+    #P# u_t = u_t^{opt}+K_t^{reg}(x_t-x_t^{opt}), from step 3 in the chapter 9
+    uu[:,tt] = uu_gen[:,tt] + KK[:,:,tt] @ (xx[:,tt] - xx_gen[:,tt])
     xx[:,tt+1] = dyn.dynamics(xx[:,tt], uu[:,tt], jac=False)[0]
 
   uu[:,-1] = uu[:,-2]     # not used, for plots only
