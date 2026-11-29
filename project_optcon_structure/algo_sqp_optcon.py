@@ -18,10 +18,10 @@ def dynamics_defect(dyn, xx, uu):
   """
     Violation of the dynamics constraint along the curve (xx, uu)
 
-      h_t = f(x_t, u_t) - x_{t+1},   t = 0,...,TT-2
+      h_t = f(x_t, u_t) - x_{t+1},   t = 0,...,TT-2  #DUBBIO#
 
     Return
-      - hh (ns, TT-1)
+      - hh (ns, TT-1) 
 
     Example
       hh = algo_sqp_optcon.dynamics_defect(dyn, xx, uu)
@@ -31,7 +31,7 @@ def dynamics_defect(dyn, xx, uu):
 
   hh = np.zeros((ns, TT-1))
   for tt in range(TT-1):
-    hh[:,tt] = dyn.dynamics(xx[:,tt], uu[:,tt], jac=False)[0] - xx[:,tt+1]
+    hh[:,tt] = dyn.dynamics(xx[:,tt], uu[:,tt], jac=False)[0] - xx[:,tt+1] #DUBBIO#
 
   return hh
 
@@ -68,7 +68,7 @@ def descent_direction(dyn, xx, uu, xx_ref, uu_ref, prm, QQT):
   x0 = np.zeros((ns,))        # the initial state is fixed
   cc = np.zeros((ns, TT))
   cc[:, :-1] = hh #P# cc e hh sono di base la stessa cosa stando alla teoria, semplicemente cambia la dimensione 
-
+  #DUBBIO#
 
   _, _, dx, du, lmbd_qp = ltv_LQR(AA, BB, QQ, RR, SS, QQT, qq, rr, qqT, cc, x0)
 
@@ -77,17 +77,20 @@ def descent_direction(dyn, xx, uu, xx_ref, uu_ref, prm, QQT):
   # TODO 8: compute ss, M0, DM0: weight of the merit function, M1 = J + ss ||h||_1 at the iterate, and its directional derivative
   # raise NotImplementedError("TODO 8: compute ss, M0, DM0: weight of the merit function, M1 = J + ss ||h||_1 at the iterate, and its directional derivative")
   #P# si veda pacco 2 - Non linear Optimization, il nostro cost.py e il file SQP.py del lab 2
-  ss = 100*np.ceil(np.linalg.norm([lmbd_qp], np.inf))  #P# ss: penalty of the merit function
-  M0 = JJ + ss * np.linalg.norm([hh], 1)
+  ### ss = 100*np.ceil(np.linalg.norm([lmbd_qp], np.inf))
+  ss = 100*np.ceil(np.max(np.abs(lmbd_qp)))  #P# ss: penalty of the merit function
+  ### M0 = JJ + ss * np.linalg.norm([hh], 1)
+  M0 = JJ + ss * np.sum(np.abs(hh))
   # DM0 = dlk.T@deltaz - ss*np.linalg.norm([hh], 1)
-  # Si veda pacco 8 - SQP for optimal control 
+  # Si veda pacco 8 slide 11 - SQP for optimal control 
   grad_dot_d = ( # $$\sum_{t=0}^{T-1} \begin{bmatrix} q_t \\ r_t \end{bmatrix}^\top \begin{bmatrix} \Delta x_t \\ \Delta u_t \end{bmatrix} + q_T^\top \Delta x_T 
       np.sum(qq[:, :-1] * dx[:, :-1]) # q_t^T*\Delta x_t
       + np.sum(rr[:, :-1] * du[:, :-1]) # r_t^T*\Delta u_t
       + np.dot(qqT.ravel(), dx[:, -1]) # q_T^T*\Delta x_T
   )
 
-  DM0 = grad_dot_d - ss * np.linalg.norm([hh], 1)
+  ### DM0 = grad_dot_d - ss * np.linalg.norm([hh], 1)
+  DM0 = grad_dot_d - ss * np.sum(np.abs(hh))
 
   return dx, du, lmbd_qp, ss, M0, DM0, JJ
 
@@ -173,7 +176,6 @@ def solve(dyn, xx_ref, uu_ref, xx_init, uu_init, prm):
       #S# dx, du, lmbd_qp, ss, M0, DM0, JJ --> presi direttamente dal "Return" dalla funzione descent_direction
       
       dx, du, lmbd_qp, ss, M0, DM0, JJ = descent_direction(dyn, xx, uu, xx_ref, uu_ref, prm, QQT)
-
       descent_norm = np.sqrt(np.linalg.norm(dx)**2 + np.linalg.norm(du)**2) 
 
       constraint_norm = np.linalg.norm(dynamics_defect(dyn, xx, uu))
@@ -210,7 +212,7 @@ def solve(dyn, xx_ref, uu_ref, xx_init, uu_init, prm):
     #raise NotImplementedError("TODO 10: compute stepsize: Armijo rule on the merit function (armijo_merit.select_stepsize with merit_fn, M0, DM0)")
 
     stepsize = armijo_merit.select_stepsize(merit_fn, M0, DM0, prm.armijo_stepsize0, prm.armijo_c, prm.armijo_beta, prm.armijo_max_iters, plot=False)    
-   
+
     log['stepsize'].append(stepsize)
 
     # Step 3: update (possibly violating the dynamics)

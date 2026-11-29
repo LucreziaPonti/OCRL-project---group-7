@@ -135,7 +135,7 @@ def closed_loop_update(dyn, xx, uu, KK, sigma, stepsize):
 
     #L# anche qui, molto facile quasi sospetto..... ma ha senso.... - coerente con appunti pacco 8 ultima slide (18)
 
-    uu_new[:,tt] = uu[:,tt] + stepsize*sigma[:,tt] + KK[:,tt]@(xx_new[:,tt]-xx[:,tt])
+    uu_new[:,tt] = uu[:,tt] + stepsize*sigma[:,tt] + KK[:,:,tt]@(xx_new[:,tt]-xx[:,tt])
     xx_new[:,tt+1] = dyn.dynamics(xx_new[:,tt], uu_new[:,tt], jac=False)[0]
 
   uu_new[:,-1] = uu_new[:,-2]     # not used, for plots only

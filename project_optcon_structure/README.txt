@@ -52,18 +52,18 @@ P     TODO 8   algo_sqp_optcon.py compute ss, M0, DM0: weight of the merit funct
 S     TODO 9   algo_sqp_optcon.py compute dx, du, lmbd_qp, ss, M0, DM0, JJ (descent_direction at the current iterate) and descent_norm, the norm of (dx, du)
 S     TODO 10  algo_sqp_optcon.py compute stepsize: Armijo rule on the merit function (armijo_merit.select_stepsize with merit_fn, M0, DM0)
 S     TODO 11  main_task1.py     compute xx, uu, log: SQP (algo_sqp_optcon.solve) from the reference curve as initial guess (not a trajectory)
-     TODO 12  plots.py          compute fig: figure of the states and inputs of (xx, uu) against (xx_ref, uu_ref), one subplot per signal
-     TODO 13  plots.py          compute fig: figure of the desired curve and a few iterates of log['xx_iters'], log['uu_iters'], one subplot per signal
-     TODO 14  plots.py          compute fig: figure of log['descent_norm'], log['cost'] (and log['constraint_norm'], if present) along the iterations, semilog
-     TODO 15  armijo.py         draw the Armijo plot in a new figure: cost_fn along the direction (steps, values), the line JJ + gamma*descent_arm, the Armijo line with cc, and the tested stepsizes
-     TODO 16  armijo_merit.py   draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes
-     TODO 17  reference_curve.py compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria
-     TODO 18  tracking_LQR.py   compute KK (ni, ns, TT): gains of the LQR tracking controller (ltv_LQR on the linearization AA, BB)
-     TODO 19  tracking_LQR.py   compute uu[:,tt]: feedback law of the LQR, from uu_gen, KK and the error xx - xx_gen at time tt
-     TODO 20  main_task3.py     compute xx, uu: LQR tracking of (xx_gen, uu_gen) from x0 (tracking_LQR.track)
-     TODO 21  plots.py          compute fig: figure of the norm of the tracking error xx - xx_des of each run along time, semilog
-     TODO 22  tracking_MPC.py   compute xx_sol, uu_sol and uu[:,tt]: solution of the problem on the window from the measured state, and its first input, applied to the system
-     TODO 23  main_task4.py     compute xx_mpc, uu_mpc (MPC from x0, tracking_MPC.track) and xx_lqr, uu_lqr (LQR of Task 3 from the same x0)
+X     TODO 12  plots.py          compute fig: figure of the states and inputs of (xx, uu) against (xx_ref, uu_ref), one subplot per signal
+X     TODO 13  plots.py          compute fig: figure of the desired curve and a few iterates of log['xx_iters'], log['uu_iters'], one subplot per signal
+X     TODO 14  plots.py          compute fig: figure of log['descent_norm'], log['cost'] (and log['constraint_norm'], if present) along the iterations, semilog
+L     TODO 15  armijo.py         draw the Armijo plot in a new figure: cost_fn along the direction (steps, values), the line JJ + gamma*descent_arm, the Armijo line with cc, and the tested stepsizes
+L     TODO 16  armijo_merit.py   draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes
+L     TODO 17  reference_curve.py compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria
+P     TODO 18  tracking_LQR.py   compute KK (ni, ns, TT): gains of the LQR tracking controller (ltv_LQR on the linearization AA, BB)
+P     TODO 19  tracking_LQR.py   compute uu[:,tt]: feedback law of the LQR, from uu_gen, KK and the error xx - xx_gen at time tt
+P     TODO 20  main_task3.py     compute xx, uu: LQR tracking of (xx_gen, uu_gen) from x0 (tracking_LQR.track)
+S     TODO 21  plots.py          compute fig: figure of the norm of the tracking error xx - xx_des of each run along time, semilog
+S     TODO 22  tracking_MPC.py   compute xx_sol, uu_sol and uu[:,tt]: solution of the problem on the window from the measured state, and its first input, applied to the system
+S     TODO 23  main_task4.py     compute xx_mpc, uu_mpc (MPC from x0, tracking_MPC.track) and xx_lqr, uu_lqr (LQR of Task 3 from the same x0)
      TODO 24  cost.py           compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier
      TODO 25  plots.py          compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given
      TODO 26  main_task5.py     Create an animation for the system executing task 4

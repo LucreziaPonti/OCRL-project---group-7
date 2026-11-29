@@ -22,7 +22,38 @@ def plot_trajectory(xx, uu, xx_ref, uu_ref, dt, title, labels=('optimal', 'desir
       fig = plots.plot_trajectory(xx, uu, xx_gen, uu_gen, dyn.dt, 'LQR tracking', labels=('LQR', 'generated'))
   """
   # TODO 12: compute fig: figure of the states and inputs of (xx, uu) against (xx_ref, uu_ref), one subplot per signal
-  raise NotImplementedError("TODO 12: compute fig: figure of the states and inputs of (xx, uu) against (xx_ref, uu_ref), one subplot per signal")
+  ### raise NotImplementedError("TODO 12: compute fig: figure of the states and inputs of (xx, uu) against (xx_ref, uu_ref), one subplot per signal")
+  
+  ### preso ispirazione da main1 coding session 3
+  #L# extract how many states and how many inputs we have
+  ns, TT = xx.shape  
+  ni, _ = uu.shape
+
+  fig, axs = plt.subplots(ns + ni, 1, sharex='all') #L# setup the fig with the right amount of subplots
+  axs[0].set_title(title)
+  ###num_samples = int(TT / dt)
+  ###time_horizon = np.linspace(0, TT, num_samples)
+  time_horizon = np.arange(TT) * dt
+
+  for ss in range(ns):
+    axs[ss].plot(time_horizon, xx[ss, :], linewidth=2.5, label=f'$x_{ss+1}$', color='tab:blue')
+    axs[ss].plot(time_horizon,xx_ref[ss,:], color='gray', linestyle='--', linewidth=1.5, alpha=0.7, label='Reference')
+    axs[ss].grid(alpha=0.3, linestyle='-', linewidth=0.5)
+    axs[ss].set_ylabel(f'Position $x_{ss+1}$')
+    axs[ss].legend(loc='best', framealpha=0.9)
+
+  for ii in range(ni):
+    axs[ns+ii].plot(time_horizon, uu[ii, :], linewidth=2.5, label=f'$u_{ii+1}$', color='tab:red')
+    axs[ns+ii].plot(time_horizon,uu_ref[ii,:], color='gray', linestyle='--', linewidth=1.5, alpha=0.7, label='Reference')
+    axs[ns+ii].grid(alpha=0.3, linestyle='-', linewidth=0.5)
+    axs[ns+ii].set_ylabel(f'$u_{ii+1}$')
+    axs[ns+ii].set_xlabel('Time [s]')
+    axs[ns+ii].legend(loc='best', framealpha=0.9)
+
+
+  fig.align_ylabels(axs)
+  plt.show() ### togliere quando abbiamo finito tutto
+
 
   return fig
 
@@ -35,7 +66,44 @@ def plot_iterations(log, xx_ref, uu_ref, dt, title, n_show=4):
       fig = plots.plot_iterations(log, xx_ref, uu_ref, dyn.dt, 'Intermediate trajectories')
   """
   # TODO 13: compute fig: figure of the desired curve and a few iterates of log['xx_iters'], log['uu_iters'], one subplot per signal
-  raise NotImplementedError("TODO 13: compute fig: figure of the desired curve and a few iterates of log['xx_iters'], log['uu_iters'], one subplot per signal")
+  ###raise NotImplementedError("TODO 13: compute fig: figure of the desired curve and a few iterates of log['xx_iters'], log['uu_iters'], one subplot per signal")
+
+  ### preso ispirazione da main1 coding session 3
+  ns, TT = xx_ref.shape  
+  ni, _ = uu_ref.shape
+
+  n_iter = log['xx_iters'].shape[0]
+
+  ### questo "giochino" lo abbiamo fatto per assicurare di avere con solo il for tutti i plot ogni n_show e l'ultimo anche se l'ultimo non è multiplo di n_show
+  kk_list = list(range(0, n_iter, n_show))
+  if kk_list[-1] != n_iter - 1:
+    kk_list.append(n_iter - 1)
+
+  for kk in kk_list:
+    fig, axs = plt.subplots(ns + ni, 1, sharex='all') #L# setup the fig with the right amount of subplots
+    axs[0].set_title(f'{title} - iteration: {kk}')
+    ###num_samples = int(TT / dt)
+    ###time_horizon = np.linspace(0, TT, num_samples)
+    time_horizon = np.arange(TT) * dt
+  
+    for ss in range(ns):
+      axs[ss].plot(time_horizon, log['xx_iters'][kk][ss, :], linewidth=2.5, label=f'$x_{ss+1}$', color='tab:blue')
+      axs[ss].plot(time_horizon,xx_ref[ss,:], color='gray', linestyle='--', linewidth=1.5, alpha=0.7, label='Reference')
+      axs[ss].grid(alpha=0.3, linestyle='-', linewidth=0.5)
+      axs[ss].set_ylabel(f'Position $x_{ss+1}$')
+      axs[ss].legend(loc='best', framealpha=0.9)
+
+    for ii in range(ni):
+      axs[ns+ii].plot(time_horizon, log['uu_iters'][kk][ii, :], linewidth=2.5, label=f'$u_{ii+1}$', color='tab:red')
+      axs[ns+ii].plot(time_horizon,uu_ref[ii,:], color='gray', linestyle='--', linewidth=1.5, alpha=0.7, label='Reference')
+      axs[ns+ii].grid(alpha=0.3, linestyle='-', linewidth=0.5)
+      axs[ns+ii].set_ylabel(f'$u_{ii+1}$')
+      axs[ns+ii].set_xlabel('Time [s]')
+      axs[ns+ii].legend(loc='best', framealpha=0.9)
+
+    fig.align_ylabels(axs)
+    plt.show() ### togliere quando abbiamo finito tutto
+
 
   return fig
 
@@ -49,7 +117,54 @@ def plot_convergence(log, title):
       fig = plots.plot_convergence(log, "Newton's method")       # log returned by solve
   """
   # TODO 14: compute fig: figure of log['descent_norm'], log['cost'] (and log['constraint_norm'], if present) along the iterations, semilog
-  raise NotImplementedError("TODO 14: compute fig: figure of log['descent_norm'], log['cost'] (and log['constraint_norm'], if present) along the iterations, semilog")
+  ###raise NotImplementedError("TODO 14: compute fig: figure of log['descent_norm'], log['cost'] (and log['constraint_norm'], if present) along the iterations, semilog")
+
+
+  n_iter = log['xx_iters'].shape[0]
+  interations = np.arange(n_iter)
+
+  if 'constraint_norm' in log and log['constraint_norm'] is not None:
+    fig, axes = plt.subplots(1, 3, figsize=(14, 5))
+  else:
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+  fig.suptitle(title)
+
+  # Descent norm plot
+  ax = axes[0]
+  ax.plot(interations, log['descent_norm'][:n_iter], color='#1f77b4', lw=2,
+          marker='o', markersize=6, markevery=max(1, n_iter//15), label='||d^k||')
+  ax.set_xlabel('Iteration k')
+  ax.set_ylabel('Descent norm ||d^k||')
+  ax.set_yscale('log')
+  ax.set_title('Descent Direction (log scale)')
+  ax.grid(True, which='both', linestyle='--', alpha=0.6)
+  ax.legend(frameon=True)
+
+  # Lagrangian norm plot
+  ax = axes[1]
+  ax.plot(interations, log['cost'][:n_iter], color='#ff7f0e', lw=2,
+          marker='s', markersize=6, markevery=max(1, n_iter//15), label='l^k')
+  ax.set_xlabel('Iteration k')
+  ax.set_ylabel('Cost')
+  ax.set_yscale('log')
+  ax.set_title('Cost (log scale)')
+  ax.grid(True, which='both', linestyle='--', alpha=0.6)
+  ax.legend(frameon=True)
+
+  if 'constraint_norm' in log and log['constraint_norm'] is not None:
+    ax = axes[2]
+    ax.plot(interations, log['constraint_norm'][:n_iter], color="#22ff0e", lw=2,
+            marker='s', markersize=6, markevery=max(1, n_iter//15), label='||h^k||')
+    ax.set_xlabel('Iteration k')
+    ax.set_ylabel('Contraint norm ||h^k||')
+    ax.set_yscale('log')
+    ax.set_title('Constraint Norm (log scale)')
+    ax.grid(True, which='both', linestyle='--', alpha=0.6)
+    ax.legend(frameon=True)
+
+  plt.tight_layout()
+  plt.show()
 
   return fig
 

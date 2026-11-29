@@ -80,7 +80,7 @@ def ltv_LQR(AA, BB, QQ, RR, SS, QQT, qq, rr, qqT, cc, x0):
     KK[:,:,tt] = -np.linalg.inv(Rt + Bt.T@PPtp@Bt)@(St+Bt.T@PPtp@At)
     sigma[:,tt] = -np.linalg.inv(Rt + Bt.T@PPtp@Bt)@(rt + Bt.T@pptp + Bt.T@PPtp@ct)
   
-    pp[:,:,tt] = qt + At.T@pptp + At.T@PPtp@ct - KK[:,:,tt].T@(Rt + Bt.T@PPtp@Bt)@sigma[:,tt]
+    pp[:,tt] = qt + At.T@pptp + At.T@PPtp@ct - KK[:,:,tt].T@(Rt + Bt.T@PPtp@Bt)@sigma[:,tt]
     PP[:,:,tt] = Qt + At.T@PPtp@At - KK[:,:,tt].T@(Bt.T@PPtp@Bt)@KK[:,:,tt]
 
     
