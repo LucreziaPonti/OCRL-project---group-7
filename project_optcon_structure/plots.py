@@ -177,6 +177,7 @@ def plot_armijo(dyn, log, kk, xx_ref, uu_ref, prm):
       # Armijo plot of iteration 0; the returned quantities are the ones given to select_stepsize
       fig, cost_fn, JJ, descent_arm = plots.plot_armijo(dyn, log, 0, xx_ref, uu_ref, prm)
   """
+  print('Plotting armijo....') #L# aggiunto perchè mi urtava che stava li a frullare senza aver nessun "feedback" a terminale
   QQT = cst.terminal_weight(dyn, xx_ref[:,-1], uu_ref[:,-1], prm.QQt, prm.RRt)
   xx, uu = log['xx_iters'][kk], log['uu_iters'][kk]
 
@@ -205,6 +206,7 @@ def plot_armijo_merit(dyn, log, kk, xx_ref, uu_ref, prm):
     Example
       fig, merit_fn, M0, DM0 = plots.plot_armijo_merit(dyn, log, 0, xx_ref, uu_ref, prm)   # log of algo_sqp_optcon.solve
   """
+  print('Plotting armijo....') #L# aggiunto perchè mi urtava che stava li a frullare senza aver nessun "feedback" a terminale
   QQT = getattr(prm, 'QQT', None)
   if QQT is None:
     QQT = cst.terminal_weight(dyn, xx_ref[:,-1], uu_ref[:,-1], prm.QQt, prm.RRt)

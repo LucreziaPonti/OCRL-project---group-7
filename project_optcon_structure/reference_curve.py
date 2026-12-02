@@ -67,6 +67,25 @@ def smooth_reference(TT, prm):
       xx_ref, uu_ref = reference_curve.smooth_reference(TT, prm)
   """
   # TODO 17: compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria
-  raise NotImplementedError("TODO 17: compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria")
+  #L#raise NotImplementedError("TODO 17: compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria")
+
+  #L# FOR THE SIMPLE PENDOLUM FOR NOW - basically the traj generation of Industrial Robotics
+  theta_0 = np.deg2rad(prm.reference_angle_initial_deg)
+  theta_T = np.deg2rad(prm.reference_angle_final_deg)
+
+  tt = np.arange(TT)
+  transition_time = prm.transition_fraction*TT
+  t_start = (TT-transition_time)/2
+
+  ss = np.clip((tt - t_start)/transition_time, 0.0, 1.0)
+  profile = 10 * ss**3 - 15 * ss**4 + 6 * ss**5 #L# as example in function description 
+  profile_derivative = 30 * ss**2 * (1 - ss)**2 #L# easy to compute manually
+
+  xx_ref = np.zeros((dyn.ns, TT))
+  uu_ref = np.zeros((dyn.ni, TT))
+
+  xx_ref[0, :] = theta_0 + (theta_T-theta_0)*profile
+  xx_ref[1, :] = (theta_T-theta_0)/(transition_time*dyn.dt) * profile_derivative
+  uu_ref[0, :] = dyn.mm*dyn.gg*dyn.ll*np.sin(xx_ref[0, :])
 
   return xx_ref, uu_ref

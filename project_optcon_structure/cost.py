@@ -37,11 +37,11 @@ def input_barrier(uu, bounds):
   u_min, u_max, eps, delta = bounds
 
   # TODO 24: compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier
-  #raise NotImplementedError("TODO 24: compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier")
+  raise NotImplementedError("TODO 24: compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier")
   #P# Look at chapter 2 - Barrier function strategy for inequality constraints
-  bb =
-  dbu(ni,) = 
-  ddbu(ni,ni) = 
+  #bb =
+  #dbu(ni,) = 
+  #ddbu(ni,ni) = 
   
   return bb, dbu, np.diag(ddbu)
 

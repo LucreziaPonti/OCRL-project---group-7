@@ -72,6 +72,44 @@ def select_stepsize(merit_fn, M0, DM0, stepsize0, cc, beta, max_iters, plot=Fals
 
   if plot:
     # TODO 16: draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes
-    raise NotImplementedError("TODO 16: draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes")
+    #L# raise NotImplementedError("TODO 16: draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes")
+    #L# per questo mi baso su quello che ho fatto in armijo.py 
 
+    steps = np.linspace(0, stepsize0, int(1e3)) ### all the "possible gamma" values armijo evaluates
+    values = np.zeros(len(steps))
+
+    ### cost_fn along the direction
+    for ii in range(len(steps)):
+        step = steps[ii]
+        values[ii] = merit_fn(step)
+    ### the line M0 + gamma*DM0 - first order linear apporximation of the cost function
+    linear_approx = M0 + steps*DM0 
+    ### Armijo line with cc
+    armijo_line = M0 + cc*DM0*steps
+    
+    ### plot:
+    
+    plt.figure()
+    ### cost_fn along the directionn
+    plt.plot(steps, values, color='blue', linewidth=2, label='Merit function along the direction', alpha=0.8)
+    ### the line M0 + gamma*DM0 - linear apporximation
+    plt.plot(steps, linear_approx, color='red', linewidth=2,label='First order linear approximation (M0 + $\\gamma_{{Armj}}$*DM0)', alpha=0.8)
+    ### Armijo line with cc
+    plt.plot(steps, armijo_line, color='green', linestyle='--', linewidth=2, label=f'Armijo line with c (M0 + c*$\\gamma_{{Armj}}$*DM0) with c={cc}', alpha=0.8)
+
+    # Tested and accepted stepsizes
+    if len(stepsizes) > 0:
+        plt.scatter(stepsizes, merits_armijo, marker='o', s=80, color='orchid',
+                        edgecolor='black', linewidth=1, zorder=5,
+                        label=f'Tested stepsizes (beta={beta})')
+        
+        plt.scatter(stepsizes[-1],merits_armijo[-1],
+                    marker='*', s=150, color='gold', edgecolor='black', linewidth=2,
+                    zorder=6, label=f'Accepted: $\\gamma_{{Armj}}$={stepsizes[-1]:.4f}')
+
+    plt.xlabel('Step Size $\\gamma_{{Armj}}$', fontsize=14)
+    plt.ylabel('Merit function Value', fontsize=14)
+    plt.grid(True, alpha=0.3)
+    plt.legend(fontsize=10)
+    plt.tight_layout()
   return stepsize

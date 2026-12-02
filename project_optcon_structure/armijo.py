@@ -71,6 +71,46 @@ def select_stepsize(cost_fn, JJ, descent_arm, stepsize0, cc, beta, max_iters, pl
 
   if plot:
     # TODO 15: draw the Armijo plot in a new figure: cost_fn along the direction (steps, values), the line JJ + gamma*descent_arm, the Armijo line with cc, and the tested stepsizes
-    raise NotImplementedError("TODO 15: draw the Armijo plot in a new figure: cost_fn along the direction (steps, values), the line JJ + gamma*descent_arm, the Armijo line with cc, and the tested stepsizes")
+    #L# raise NotImplementedError("TODO 15: draw the Armijo plot in a new figure: cost_fn along the direction (steps, values), the line JJ + gamma*descent_arm, the Armijo line with cc, and the tested stepsizes")
+
+    #L# preso inspo da coding session 1 - 3b_newton_method_armijo
+
+    steps = np.linspace(0, stepsize0, int(1e3)) ### all the "possible gamma" values armijo evaluates
+    values = np.zeros(len(steps))
+
+    ### cost_fn along the direction
+    for ii in range(len(steps)):
+        step = steps[ii]
+        values[ii] = cost_fn(step)
+    ### the line JJ + gamma*descent_arm - first order linear apporximation of the cost function
+    linear_approx = JJ + steps*descent_arm 
+    ### Armijo line with cc
+    armijo_line = JJ + cc*descent_arm*steps
+
+    #### plot:
+
+    plt.figure()
+    ### cost_fn along the directionn
+    plt.plot(steps, values, color='blue', linewidth=2, label='Cost function along the direction', alpha=0.8)
+    ### the line JJ + gamma*descent_arm - linear apporximation
+    plt.plot(steps, linear_approx, color='red', linewidth=2,label='First order linear approximation (JJ + $\\gamma_{{Armj}}$*direction)', alpha=0.8)
+    ### Armijo line with cc
+    plt.plot(steps, armijo_line, color='green', linestyle='--', linewidth=2, label=f'Armijo line with c (JJ + c*$\\gamma_{{Armj}}$*direction) with c={cc}', alpha=0.8)
+
+    # Tested and accepted stepsizes
+    if len(stepsizes) > 0:
+        plt.scatter(stepsizes, costs_armijo, marker='o', s=80, color='orchid',
+                        edgecolor='black', linewidth=1, zorder=5,
+                        label=f'Tested stepsizes (beta={beta})')
+        
+        plt.scatter(stepsizes[-1], costs_armijo[-1],
+                    marker='*', s=150, color='gold', edgecolor='black', linewidth=2,
+                    zorder=6, label=f'Accepted: $\\gamma_{{Armj}}$={stepsizes[-1]:.4f}')
+
+    plt.xlabel('Step Size $\\gamma_{{Armj}}$', fontsize=14)
+    plt.ylabel('Cost Value', fontsize=14)
+    plt.grid(True, alpha=0.3)
+    plt.legend(fontsize=10)
+    plt.tight_layout()
 
   return stepsize
