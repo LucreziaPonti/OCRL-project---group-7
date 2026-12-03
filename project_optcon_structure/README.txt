@@ -59,7 +59,6 @@ L     TODO 15  armijo.py         draw the Armijo plot in a new figure: cost_fn a
 L     TODO 16  armijo_merit.py   draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes
 L     TODO 17  reference_curve.py compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria
 #L# fatto seguendo l'esempio suggerito per avere qualcosa di prova per il pendolo MA DOVREMO RIFERLA PER QUANDO AVREMO LA NOSTRA DINAMICA
-    ci può stare anche di metterci un po' di fantasia e trovare una forma carina ma idk
 P     TODO 18  tracking_LQR.py   compute KK (ni, ns, TT): gains of the LQR tracking controller (ltv_LQR on the linearization AA, BB)
 P     TODO 19  tracking_LQR.py   compute uu[:,tt]: feedback law of the LQR, from uu_gen, KK and the error xx - xx_gen at time tt
 P     TODO 20  main_task3.py     compute xx, uu: LQR tracking of (xx_gen, uu_gen) from x0 (tracking_LQR.track)

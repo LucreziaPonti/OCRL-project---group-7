@@ -139,7 +139,11 @@ def track(dyn, xx_ref, uu_ref, x0, prm):
     # Solution of the nonlinear problem on the window (the iterations are not printed)
 
     # TODO 22: compute xx_sol, uu_sol and uu[:,tt]: solution of the problem on the window from the measured state, and its first input, applied to the system
-    raise NotImplementedError("TODO 22: compute xx_sol, uu_sol and uu[:,tt]: solution of the problem on the window from the measured state, and its first input, applied to the system")
+    ###raise NotImplementedError("TODO 22: compute xx_sol, uu_sol and uu[:,tt]: solution of the problem on the window from the measured state, and its first input, applied to the system")
+
+    ### mettiamo prm_win perche sopra lo definiisce partendo da prm "standard" aggiustando i parametri in base a che iterazione siamo
+    xx_sol, uu_sol, _ = solver.solve(dyn, xx_win, uu_win, xx_guess, uu_guess, prm_win) 
+    uu[:,tt] = uu_sol[:,0] ### indice 0 in u_sol corrisponde a prendere tau=t
     xx[:,tt+1] = dyn.dynamics(xx[:,tt], uu[:,tt], jac=False)[0]
 
   uu[:,-1] = uu[:,-2]     # not used, for plots only
