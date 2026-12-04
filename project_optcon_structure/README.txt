@@ -65,8 +65,8 @@ P     TODO 20  main_task3.py     compute xx, uu: LQR tracking of (xx_gen, uu_gen
 S     TODO 21  plots.py          compute fig: figure of the norm of the tracking error xx - xx_des of each run along time, semilog
 S     TODO 22  tracking_MPC.py   compute xx_sol, uu_sol and uu[:,tt]: solution of the problem on the window from the measured state, and its first input, applied to the system
 S     TODO 23  main_task4.py     compute xx_mpc, uu_mpc (MPC from x0, tracking_MPC.track) and xx_lqr, uu_lqr (LQR of Task 3 from the same x0)
-     TODO 24  cost.py           compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier
-     TODO 25  plots.py          compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given
+X     TODO 24  cost.py           compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier
+DA FINIRE -- risolvere che axs non diventa un array quando ho ni=1     TODO 25  plots.py          compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given
      TODO 26  main_task5.py     Create an animation for the system executing task 4
    The TODOs are numbered in the order in which they are needed:
      TODO 1-2    shared by Newton's method and SQP (LQ solver, linearization)

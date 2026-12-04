@@ -267,6 +267,35 @@ def plot_inputs(runs, dt, title, u_min=None, u_max=None):
       fig = plots.plot_inputs(runs, dyn.dt, 'MPC: inputs', prm.mpc_u_min, prm.mpc_u_max)
   """
   # TODO 25: compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given
-  raise NotImplementedError("TODO 25: compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given")
+  ###raise NotImplementedError("TODO 25: compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given")
+  label,xx,uu = runs[0]
+  ni,TT = uu.shape
+
+  fig, axs = plt.subplots(ni, 1, sharex='all') #L# setup the fig with the right amount of subplots
+  axs = np.atleast_1d(axs).ravel()
+  axs[0].set_title(title)
+  time_horizon = np.arange(TT) * dt
+
+  for ii in range(ni):
+    axs[ii].plot(time_horizon, uu[ii, :], linewidth=2.5, label=f'$x_{ii+1}$', color='tab:blue')
+
+    y_min,y_max =  axs[ii].get_ylim()
+
+    if u_min is not None:
+      ##mettiamo la riga e un quadrato grigino
+      # Shade unfeasible inputs window
+      axs[ii].axhspan(y_min, u_min, color='tab:gray', alpha=0.10, zorder=1, label='Feasible region')
+      # Draw horizontal  boundary lines for the input bound
+      axs[ii].axhline(u_min, color='tab:red', linestyle='--', linewidth=2, zorder=5)
+      
+    if u_max is not None:    
+      # Shade unfeasible inputs window
+      axs[ii].axhspan(u_max, y_max, color='tab:gray', alpha=0.10, zorder=1, label='Feasible region')
+      # Draw horizontal  boundary lines for the input bound
+      axs[ii].axhline(u_max, color='tab:red', linestyle='--', linewidth=2, zorder=5)
+    axs[ii].grid(alpha=0.3, linestyle='-', linewidth=0.5)
+    axs[ii].set_ylabel(f'Input $u_{ii+1}$')
+    axs[ii].legend(loc='best', framealpha=0.9)
+  
 
   return fig

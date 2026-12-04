@@ -37,12 +37,33 @@ def input_barrier(uu, bounds):
   u_min, u_max, eps, delta = bounds
 
   # TODO 24: compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier
-  raise NotImplementedError("TODO 24: compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier")
+  ###raise NotImplementedError("TODO 24: compute bb, dbu (ni,), ddbu (ni,): value, gradient and diagonal of the Hessian of the relaxed barrier")
   #P# Look at chapter 2 - Barrier function strategy for inequality constraints
-  #bb =
-  #dbu(ni,) = 
-  #ddbu(ni,ni) = 
-  
+  def relaxed_log(d):
+    phi = np.empty_like(d, dtype=float)
+    dphi = np.empty_like(d, dtype=float)
+    ddphi = np.empty_like(d, dtype=float)
+
+    log_region = d >= delta ### usiamo una mask per fare in modo più veloce e efficiente quello che si potrebbe fare con un for e qualche if 
+    quad_region = ~log_region ### inverte la mask (~ è il not logico su un array booleano in numpy)
+
+    phi[log_region] = -np.log(d[log_region])
+    dphi[log_region] = -1.0/d[log_region] ### derivata del log
+    ddphi[log_region] = 1.0/d[log_region]**2 ### derivata seconda del log
+
+    phi[quad_region] = (-np.log(delta)+(((d[quad_region]-2*delta)/delta)**2-1)/2)
+    dphi[quad_region] = (d[quad_region]-2*delta)/delta**2 ### derivata della funzione sopra
+    ddphi[quad_region] = 1.0/delta**2
+
+    return phi, dphi, ddphi
+
+  phi_upper, dphi_upper, ddphi_upper = relaxed_log(u_max - uu)
+  phi_lower, dphi_lower, ddphi_lower = relaxed_log(uu - u_min)
+
+  bb = eps * np.sum(phi_upper + phi_lower)
+  dbu = eps * (-dphi_upper + dphi_lower)
+  ddbu = eps * (ddphi_upper + ddphi_lower)
+
   return bb, dbu, np.diag(ddbu)
 
 
