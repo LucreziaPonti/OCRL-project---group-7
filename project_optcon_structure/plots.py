@@ -267,32 +267,32 @@ def plot_inputs(runs, dt, title, u_min=None, u_max=None):
       fig = plots.plot_inputs(runs, dyn.dt, 'MPC: inputs', prm.mpc_u_min, prm.mpc_u_max)
   """
   # TODO 25: compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given
-  ###raise NotImplementedError("TODO 25: compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given")
+  ###raise NotImplementedError("TODO 25: compute fig: figure of the inputs of the runs along time, with the box [u_min, u_max] if given")  
   label,xx,uu = runs[0]
   ni,TT = uu.shape
 
   fig, axs = plt.subplots(ni, 1, sharex='all') #L# setup the fig with the right amount of subplots
-  axs = np.atleast_1d(axs).ravel()
-  axs[0].set_title(title)
+  fig.suptitle(title)
   time_horizon = np.arange(TT) * dt
+  #L# we need to be able to handle both situation in which ni=1 (axs is not an array and there is only one subplot) and ni>1 (axs is an array and there is more subplots)
+  axs = np.atleast_1d(axs) ### this function transforms axs into an array of 1 element if it's a scalar, and leaves it as is if it already is an array
 
   for ii in range(ni):
     axs[ii].plot(time_horizon, uu[ii, :], linewidth=2.5, label=f'$x_{ii+1}$', color='tab:blue')
 
-    y_min,y_max =  axs[ii].get_ylim()
+    #L# !!! u_min and u_max are arrays and not scalars, bc fi ni>1 we have a min and a max for each inpunt not one for all
+    
+    if u_min is not None and u_max is not None:
+      ##mettiamo la riga e un quadrato grigino ### preso inspo da coding session 2 - 1_homework....
+      # Shade unfeasible inputs window
+      y_min,y_max = axs[ii].get_ylim()
+      axs[ii].axhspan(min(y_min,u_min[ii]*1.1), u_min[ii], color='tab:purple', alpha=0.20, zorder=1) ### espediente molto banale per fare il grigino attorno se tutto il grafico è dentro i bounds
+      axs[ii].axhspan(u_max[ii], max(y_max,u_max[ii]*1.1), color='tab:purple', alpha=0.20, zorder=1) 
+      axs[ii].set_ylim(min(y_min,u_min[ii]*1.1), max(y_max,u_max[ii]*1.1))
+      # Draw horizontal  boundary lines for the input bound
+      axs[ii].axhline(u_min[ii], color='tab:purple', linestyle='--', linewidth=2, zorder=5)
+      axs[ii].axhline(u_max[ii], color='tab:purple', linestyle='--', linewidth=2, zorder=5)
 
-    if u_min is not None:
-      ##mettiamo la riga e un quadrato grigino
-      # Shade unfeasible inputs window
-      axs[ii].axhspan(y_min, u_min, color='tab:gray', alpha=0.10, zorder=1, label='Feasible region')
-      # Draw horizontal  boundary lines for the input bound
-      axs[ii].axhline(u_min, color='tab:red', linestyle='--', linewidth=2, zorder=5)
-      
-    if u_max is not None:    
-      # Shade unfeasible inputs window
-      axs[ii].axhspan(u_max, y_max, color='tab:gray', alpha=0.10, zorder=1, label='Feasible region')
-      # Draw horizontal  boundary lines for the input bound
-      axs[ii].axhline(u_max, color='tab:red', linestyle='--', linewidth=2, zorder=5)
     axs[ii].grid(alpha=0.3, linestyle='-', linewidth=0.5)
     axs[ii].set_ylabel(f'Input $u_{ii+1}$')
     axs[ii].legend(loc='best', framealpha=0.9)
