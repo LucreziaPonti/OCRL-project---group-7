@@ -133,8 +133,6 @@ def closed_loop_update(dyn, xx, uu, KK, sigma, stepsize):
     # TODO 4: compute uu_new[:,tt]: closed-loop update of the input, uu + stepsize*sigma + KK (xx_new - xx)
     #L#raise NotImplementedError("TODO 4: compute uu_new[:,tt]: closed-loop update of the input, uu + stepsize*sigma + KK (xx_new - xx)")
 
-    #L# anche qui, molto facile quasi sospetto..... ma ha senso.... - coerente con appunti pacco 8 ultima slide (18)
-
     uu_new[:,tt] = uu[:,tt] + stepsize*sigma[:,tt] + KK[:,:,tt]@(xx_new[:,tt]-xx[:,tt])
     xx_new[:,tt+1] = dyn.dynamics(xx_new[:,tt], uu_new[:,tt], jac=False)[0]
 
@@ -199,8 +197,6 @@ def solve(dyn, xx_ref, uu_ref, xx_init, uu_init, prm):
       # TODO 3: compute KK, sigma, dx, du, descent_arm, JJ (descent_direction at the current trajectory) and descent_norm, the norm of (dx, du)
       #L# raise NotImplementedError("TODO 3: compute KK, sigma, dx, du, descent_arm, JJ (descent_direction at the current trajectory) and descent_norm, the norm of (dx, du)")
       
-      #L# non mi convince è davvero troppo facile.... basta prendere l'example dentro la descrizione della funzione descent_direction ?
-
       KK, sigma, dx, du, descent_arm, JJ = descent_direction(dyn, xx, uu, xx_ref, uu_ref, prm, QQT)
       descent_norm = np.sqrt(np.linalg.norm(dx)**2 + np.linalg.norm(du)**2)
 
