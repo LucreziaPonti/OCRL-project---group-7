@@ -63,7 +63,7 @@ def smooth_reference(TT, prm):
       - xx_ref (ns, TT), uu_ref (ni, TT)
 
     Example
-      TT = int(round(prm.tf / dyn.dt))
+      TT = int(round(prm.tf / dyn.dt)) 
       xx_ref, uu_ref = reference_curve.smooth_reference(TT, prm)
   """
   # TODO 17: compute xx_ref (ns, TT), uu_ref (ni, TT): smooth reference curve, starting and finishing at equilibria
@@ -74,12 +74,12 @@ def smooth_reference(TT, prm):
   theta_T = np.deg2rad(prm.reference_angle_final_deg)
 
   tt = np.arange(TT)
-  transition_time = prm.transition_fraction*TT
-  t_start = (TT-transition_time)/2
+  transition_time = prm.transition_fraction*TT ### how much time / how many samples will the transition take
+  t_start = (TT-transition_time)/2 ### start at half of the horizon minus half of how much time we want the transition to take
 
   ss = np.clip((tt - t_start)/transition_time, 0.0, 1.0)
-  profile = 10 * ss**3 - 15 * ss**4 + 6 * ss**5 #L# as example in function description 
-  profile_derivative = 30 * ss**2 * (1 - ss)**2 #L# easy to compute manually
+  profile = 10*ss**3 - 15*ss**4 + 6*ss**5 #L# as example in function description 
+  profile_derivative = 30*(ss**2 - 2*ss**3 + ss**4) #L# easy to compute manually
 
   xx_ref = np.zeros((dyn.ns, TT))
   uu_ref = np.zeros((dyn.ni, TT))

@@ -232,7 +232,7 @@ def solve(dyn, xx_ref, uu_ref, xx_init, uu_init, prm):
     # TODO 5: compute stepsize: Armijo rule on the cost (armijo.select_stepsize with cost_fn, JJ, descent_arm)
     #L# raise NotImplementedError("TODO 5: compute stepsize: Armijo rule on the cost (armijo.select_stepsize with cost_fn, JJ, descent_arm)")
 
-    #L# ho ripreso da come usa la funzione in plots.py :)
+    #L# ho ripreso da come usa la funzione in plots.py 
     #L# all the parameters that "characterize" the armijo rule are taken form the arg prm, which is set to "extract" them from the parameters.py file
 
     stepsize = armijo.select_stepsize(cost_fn, JJ, descent_arm, prm.armijo_stepsize0, prm.armijo_c, prm.armijo_beta, prm.armijo_max_iters, plot=False)
