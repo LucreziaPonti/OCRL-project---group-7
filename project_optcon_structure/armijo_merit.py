@@ -75,7 +75,7 @@ def select_stepsize(merit_fn, M0, DM0, stepsize0, cc, beta, max_iters, plot=Fals
     #L# raise NotImplementedError("TODO 16: draw the Armijo plot in a new figure: merit_fn along the direction (steps, values), the line M0 + gamma*DM0, the Armijo line with cc, and the tested stepsizes")
     #L# per questo mi baso su quello che ho fatto in armijo.py 
 
-    steps = np.linspace(0, stepsize0, int(1e3)) ### all the "possible gamma" values armijo evaluates
+    steps = np.linspace(0, stepsize0, int(1e2)) ### all the "possible gamma" values armijo evaluates
     values = np.zeros(len(steps))
 
     ### cost_fn along the direction

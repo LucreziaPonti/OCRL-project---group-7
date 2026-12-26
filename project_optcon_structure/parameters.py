@@ -35,7 +35,7 @@ max_iters = 100
 term_cond = 1e-6
 
 # Armijo parameters
-armijo_stepsize0 = 1.0
+armijo_stepsize0 = 1.5 ### modified: original value was 1
 armijo_c = 0.5
 armijo_beta = 0.7
 armijo_max_iters = 30

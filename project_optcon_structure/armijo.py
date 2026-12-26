@@ -75,7 +75,7 @@ def select_stepsize(cost_fn, JJ, descent_arm, stepsize0, cc, beta, max_iters, pl
 
     #L# preso inspo da coding session 1 - 3b_newton_method_armijo
 
-    steps = np.linspace(0, stepsize0, int(1e3)) ### all the "possible gamma" values armijo evaluates
+    steps = np.linspace(0, stepsize0, int(1e2)) ### all the "possible gamma" values armijo evaluates
     values = np.zeros(len(steps))
 
     ### cost_fn along the direction
